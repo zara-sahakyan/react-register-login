@@ -1,41 +1,41 @@
 /** @format */
-import {useNavigate} from 'react-router-dom';
+import {useLocation, useNavigate} from 'react-router-dom';
 import './Login.css';
 import {useState} from 'react';
 
-function Login({newObj1, setLoggedInUser}) {
+function Login () {
   const [error, setError] = useState ('');
   const navigateFromLogin = useNavigate ();
 
+  const location = useLocation ();
   const handleLoginSubmit = e => {
     e.preventDefault ();
     const formLogin = e.target.elements;
 
-    const newObj2 = {
+    const loginObj = {
       id: new Date ().getTime ().toString (),
-      loginUsername: formLogin.loginusername.value.trim (),
-      loginPass: formLogin.loginpass.value.trim (),
+      loginUsername: formLogin.loginusername.value,
+      loginPass: formLogin.loginpass.value,
     };
 
-    if (!newObj2.loginUsername || !newObj2.loginPass) {
+    if (!loginObj.loginUsername || !loginObj.loginPass) {
       setError ('Please fill in all fields');
       return;
     }
 
     if (
-      !newObj1 ||
-      (newObj2.loginUsername !== newObj1.userName &&
-        newObj2.loginUsername !== newObj1.email) ||
-      newObj2.loginPass !== newObj1.password
+      !location.state ||
+      (loginObj.loginUsername !== location.state.userName &&
+        loginObj.loginUsername !== location.state.email) ||
+      loginObj.loginPass !== location.state.password
     ) {
       setError ('Invalid username/email or password');
       return;
     }
 
-    setLoggedInUser (newObj2);
     setError ('');
     e.target.reset ();
-    navigateFromLogin ('/profile');
+    navigateFromLogin ('/profile', {state: location.state});
   };
 
   return (

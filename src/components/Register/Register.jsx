@@ -3,7 +3,7 @@ import {useState} from 'react';
 import './Register.css';
 import {useNavigate} from 'react-router-dom';
 
-function Register({setRegisteredUser}) {
+function Register () {
   const [error, setError] = useState (false);
   const navigateFromRegister = useNavigate ();
 
@@ -11,7 +11,7 @@ function Register({setRegisteredUser}) {
     e.preventDefault ();
     const formReg = e.target.elements;
 
-    const newObj1 = {
+    const registrObj = {
       id: new Date ().getTime ().toString (),
       userName: formReg.username.value,
       email: formReg.email.value,
@@ -19,19 +19,19 @@ function Register({setRegisteredUser}) {
       age: formReg.age.value,
       address: formReg.address.value,
     };
+
     if (
-      !newObj1.userName ||
-      !newObj1.age ||
-      !newObj1.address ||
-      !newObj1.email ||
-      !newObj1.password
+      !registrObj.userName ||
+      !registrObj.age ||
+      !registrObj.address ||
+      !registrObj.email ||
+      !registrObj.password
     ) {
       setError ('Please fill in all fields');
       return;
     }
 
-    setRegisteredUser (newObj1);
-    navigateFromRegister ('/login');
+    navigateFromRegister ('/login', {state: registrObj});
     e.target.reset ();
   };
 
